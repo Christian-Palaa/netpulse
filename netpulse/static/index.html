@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>NetPulse · Diagnostica di rete</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script defer src="/static/app.js"></script>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 36 36" width="36" height="36"
+         fill="none" stroke="currentColor" stroke-width="2.5"
+         aria-hidden="true">
+      <circle cx="18" cy="18" r="15"/>
+      <path d="M4 18h7l4-8 6 16 4-8h7"/>
+    </svg>
+    NetPulse
+  </div>
+  <button id="theme">Tema</button>
+</header>
+
+<main>
+  <p class="label">DIAGNOSTICA / RETE LOCALE</p>
+  <h1>Dove si interrompe<br>la connessione?</h1>
+
+  <div class="controls">
+    <select id="scenario" aria-label="Modalità diagnostica">
+      <option value="nessuna">Demo · Rete funzionante</option>
+      <option value="lenta">Demo · Latenza elevata</option>
+      <option value="scollegato">Demo · PC scollegato</option>
+      <option value="gateway">Demo · Router</option>
+      <option value="provider">Demo · Provider</option>
+      <option value="dns">Demo · DNS</option>
+      <option value="web">Demo · Web</option>
+      <option value="portale">Demo · Portale di accesso</option>
+      <option value="">Rete reale · Linux</option>
+    </select>
+    <button id="run" class="primary">Esegui diagnosi →</button>
+  </div>
+
+  <p id="mode"></p>
+
+  <section class="panel">
+    <div class="top">
+      <h2>Percorso diagnostico</h2>
+      <span id="time"></span>
+    </div>
+
+    <ol id="network"></ol>
+
+    <div class="diagnosis" role="status">
+      <p id="confidence" class="label"></p>
+      <h2 id="result">Preparazione della demo…</h2>
+      <p id="action"></p>
+    </div>
+  </section>
+
+  <section class="details">
+    <h2>Risultati delle prove</h2>
+    <div id="tests"></div>
+  </section>
+
+  <footer>
+    <span>NetPulse 0.1 · Christian Pala</span>
+    <span>Diagnosi indicativa</span>
+  </footer>
+</main>
+</body>
+</html>
