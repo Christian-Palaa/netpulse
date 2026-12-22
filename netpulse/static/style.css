@@ -136,6 +136,7 @@ button:disabled { opacity: .6; cursor: wait }
   color: var(--blue);
   border-width: 3px;
 }
+.focus .bad { color: var(--bad) }
 #network strong { display: block }
 #network small { color: var(--muted) }
 .diagnosis {
@@ -153,7 +154,7 @@ button:disabled { opacity: .6; cursor: wait }
 #tests { margin-top: 16px }
 .row {
   display: grid;
-  grid-template-columns: 1fr 1fr 2fr 1fr;
+  grid-template-columns: 1fr .8fr 2.6fr .8fr;
   gap: 12px;
   padding: 15px 0;
   border-top: 1px solid var(--line);

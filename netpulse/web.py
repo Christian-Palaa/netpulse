@@ -14,6 +14,13 @@ app = FastAPI(title="NetPulse", version="0.1.0")
 app.mount("/static", StaticFiles(directory=STATIC), name="static")
 
 
+@app.middleware("http")
+async def senza_cache(request, call_next):
+    risposta = await call_next(request)
+    risposta.headers["Cache-Control"] = "no-cache"
+    return risposta
+
+
 @app.get("/")
 def pagina():
     return FileResponse(STATIC / "index.html")
